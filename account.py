@@ -312,7 +312,7 @@ class Period(metaclass=PoolMeta):
         Invoice = pool.get('account.invoice')
         Warning = pool.get('res.user.warning')
 
-        for sub_ids in grouped_slice(list(map(int, periods))):
+        for sub_ids in grouped_slice(list(map(int, periods)), count=1000):
             invoices = Invoice.search([
                     ('type', '=', 'out'),
                     ('move', '!=', None),
