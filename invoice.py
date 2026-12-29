@@ -170,6 +170,19 @@ class Verifactu(ModelSQL, ModelView):
         default['error_message'] = None
         return super().copy(records, default=default)
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.invoice:
+            parts.append(self.invoice.rec_name)
+        if self.state:
+            field = type(self).state
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('invoice.rec_name', *clause[1:])]
+
 
 class Invoice(metaclass=PoolMeta):
     __name__ = 'account.invoice'
