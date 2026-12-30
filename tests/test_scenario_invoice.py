@@ -2,7 +2,7 @@ from proteus import Model
 from decimal import Decimal
 import unittest
 from trytond.tests.test_tryton import drop_db
-from trytond.tests.tools import activate_modules
+from trytond.modules.account_es.tests.tools import activate_es_modules
 from trytond.exceptions import UserWarning
 from tools import setup
 
@@ -18,7 +18,7 @@ class Test(unittest.TestCase):
 
     def test(self):
         # Activate aeat_verifactu module
-        activate_modules(['aeat_verifactu'])
+        activate_es_modules(['aeat_verifactu'])
 
         vars = setup()
 

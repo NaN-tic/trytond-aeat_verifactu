@@ -5,7 +5,7 @@ import unittest
 
 from proteus import Model, Wizard
 from trytond.tests.test_tryton import drop_db
-from trytond.tests.tools import activate_modules
+from trytond.modules.account_es.tests.tools import activate_es_modules
 
 from tools import setup
 
@@ -21,7 +21,7 @@ class Test(unittest.TestCase):
         super().tearDown()
 
     def test_renew_copies_verifactu_flag(self):
-        activate_modules(['aeat_verifactu'])
+        activate_es_modules(['aeat_verifactu'])
 
         vars = setup()
         vars.fiscalyear.es_verifactu_send_invoices = False
